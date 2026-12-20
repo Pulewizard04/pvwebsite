@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f1f1f1;
+  --foreground: #121212;
+  --brand-primary: #09D35F;
+  --brand-secondary: #134000;
+  --brand-black: #121212;
+  --brand-white: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-black: var(--brand-black);
+  --color-brand-white: var(--brand-white);
+  --font-sans: "PP Neue Montreal", var(--font-bricolage), Arial, sans-serif;
+  --font-display: var(--font-bricolage), "PP Neue Montreal", Arial, sans-serif;
+  --font-mono: "Courier New", Courier, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "PP Neue Montreal", var(--font-bricolage), Arial, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
+
+.reel-marquee {
+  width: 100%;
+  overflow: hidden;
+}
+
+html.project-stack-snap {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.project-scroll-panel {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.project-scroll-exit {
+  scroll-snap-align: start;
+}
+
+.reel-track {
+  display: flex;
+  width: max-content;
+  animation: reel-scroll 64s linear infinite;
+}
+
+.reel-group {
+  display: flex;
+  flex: none;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+.reel-marquee:hover .reel-track,
+.reel-marquee-paused .reel-track {
+  animation-play-state: paused;
+}
+
+@keyframes reel-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-track { animation-play-state: paused; }
+}
