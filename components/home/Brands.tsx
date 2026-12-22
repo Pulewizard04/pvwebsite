@@ -17,8 +17,8 @@ export default function Brands() {
           <div><p className="mb-3 text-[10px] font-bold uppercase tracking-[.22em] text-[#134000]">Selected collaborations</p><h2 id="brands-heading" className="text-3xl font-semibold tracking-[-.05em] sm:text-4xl">Good company, good work.</h2></div>
           <p className="max-w-sm text-sm leading-relaxed text-black/50">A few of the teams and ideas that have shaped the work so far.</p>
         </div>
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-black/10 bg-black/10 sm:grid-cols-3 lg:grid-cols-6">
-          {brands.map(({ name, icon: Icon }, index) => <div key={name} className="group flex min-h-28 items-center gap-3 bg-[#f2f1ed] px-4 py-5 transition hover:bg-white sm:min-h-32 sm:flex-col sm:justify-center sm:gap-2"><Icon className="h-6 w-6 shrink-0 text-black/45 transition group-hover:text-[#134000]" strokeWidth={1.5} aria-hidden="true" /><div className="sm:text-center"><p className="text-[9px] font-bold uppercase tracking-[.16em] text-black/75">{name}</p><p className="mt-1 text-[8px] uppercase tracking-[.13em] text-black/30">Logo placeholder / 0{index + 1}</p></div></div>)}
+        <div className="brand-marquee" aria-label="Selected collaborators">
+          <div className="brand-track">{[0, 1].map((group) => <div key={group} className="brand-group" aria-hidden={group === 1}>{[...brands, ...brands].map(({ name, icon: Icon }, index) => <div key={`${group}-${name}-${index}`} className="group flex min-w-[230px] flex-row items-center gap-4 rounded-2xl border border-black/10 bg-[#f2f1ed] px-6 py-5 transition hover:bg-white lg:min-w-[250px]"><Icon className="h-7 w-7 shrink-0 text-black/45 transition group-hover:text-[#134000]" strokeWidth={1.5} aria-hidden="true" /><div className="min-w-0"><p className="whitespace-nowrap text-[10px] font-bold uppercase tracking-[.16em] text-black/75">{name}</p><p className="mt-1 whitespace-nowrap text-[8px] uppercase tracking-[.13em] text-black/30">Partner / 0{(index % brands.length) + 1}</p></div></div>)}</div>)}</div>
         </div>
       </div>
     </section>

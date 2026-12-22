@@ -8,10 +8,10 @@ import { socialProfiles } from "@/data/socials";
 export default function LetsTalk() {
   return (
     <main className="min-h-screen bg-black px-5 py-28 text-white sm:px-8 lg:px-12">
-      <section className="mx-auto max-w-6xl">
-        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-[#09D35F]"><Mail className="h-4 w-4" /> Get in touch</p>
-        <h1 className="mt-6 max-w-4xl text-5xl font-semibold tracking-[-.06em] sm:text-7xl">Let&apos;s create something that lasts.</h1>
-        <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/65">Tell me about your project, your goals, and what you would like to build together.</p>
+      <section className="mx-auto flex min-h-[70svh] max-w-6xl flex-col items-center justify-center text-center">
+        <p className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-[#09D35F]"><Mail className="h-4 w-4" /> Get in touch</p>
+        <h1 className="mx-auto mt-6 max-w-4xl text-5xl font-semibold tracking-[-.06em] sm:text-7xl">Let&apos;s create something that lasts.</h1>
+        <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/65">Tell me about your project, your goals, and what you would like to build together.</p>
 
         <div className="mt-12 grid gap-3 sm:grid-cols-2">
           <a className="group flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[.03] p-5 transition hover:border-[#09D35F]/60 hover:bg-white/[.06]" href={`mailto:${brand.email}`}><span className="grid h-10 w-10 place-items-center rounded-full bg-[#09D35F]/10 text-[#09D35F]"><Mail className="h-4 w-4" /></span><span><span className="block text-[9px] font-bold uppercase tracking-[.16em] text-white/40">Email</span><span className="mt-1 block text-sm font-medium">{brand.email}</span></span><ArrowUpRight className="ml-auto h-4 w-4 text-white/35 transition group-hover:text-[#09D35F]" /></a>

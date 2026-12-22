@@ -16,7 +16,6 @@
 # next.js
 /.next/
 /out/
-/public/portfolio-projects/
 
 # production
 /build
@@ -40,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# original, uncompressed media (see scripts/compress-media.sh)
+/media-originals/

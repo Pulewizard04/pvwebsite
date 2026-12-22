@@ -5,14 +5,14 @@ const defaultsRoot = "/images/defaults";
 
 export function projectMediaPath(folder: string, file: string) {
   const isVideo = /\.mp4$/i.test(file);
-  const normalized = file.replace(/\s+/g, "_");
+  const normalized = encodeURIComponent(file);
   return `${projectsRoot}/${folder}/${isVideo ? "videos" : "images"}/${normalized}`;
 }
 
 export function defaultMediaPath(file: string) {
   const match = file.match(/(\d+)/);
   const index = match ? ((Number(match[1]) - 1) % 8) + 1 : 1;
-  return `${defaultsRoot}/picture_${Math.min(index, 5)}.png`;
+  return `${defaultsRoot}/picture_${Math.min(index, 5)}.webp`;
 }
 
 export function mediaPath(folder: string, media: ProjectMedia) {

@@ -28,8 +28,12 @@ export type CaseStudy = {
   featured: boolean;
   accent: string;
   coverMedia: ProjectMedia;
+  projectVideo?: ProjectMedia;
   media: ProjectMedia[];
   overview: string;
+  clientBrief: string;
+  targetAudience: string;
+  purpose: string;
   challenge: string;
   objectives: string[];
   services: string[];

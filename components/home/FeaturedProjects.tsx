@@ -122,6 +122,15 @@ export default function FeaturedProjects() {
     scrollToCard(next.slug);
   }, [scrollToCard]);
 
+  const handleToggle = useCallback((slug: string) => {
+    if (openSlug === slug) {
+      setOpenSlug(null);
+      return;
+    }
+    setOpenSlug(slug);
+    scrollToCard(slug);
+  }, [openSlug, scrollToCard]);
+
   return (
     <section id="portfolio" className="bg-[#f1f1f1] text-[#121212]">
       <div className="project-scroll-exit mx-auto mb-12 flex max-w-[1440px] items-end justify-between gap-6 px-5 pt-24 sm:px-8 sm:pt-32 lg:px-12">
@@ -143,7 +152,7 @@ export default function FeaturedProjects() {
                 index={index}
                 isOpen={isOpen}
                 playVideo={index === activeIndex || isOpen}
-                onToggle={() => setOpenSlug((current) => current === study.slug ? null : study.slug)}
+                onToggle={() => handleToggle(study.slug)}
                 onClose={() => setOpenSlug(null)}
                 nextStudy={nextStudy}
                 onNext={() => handleNext(study.slug)}

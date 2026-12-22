@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { WheelEvent } from "react";
 import { ArrowUpRight, Clapperboard, Maximize2, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
 import { reels } from "@/data/reels";
 
@@ -44,7 +45,7 @@ function ReelCard({ reel, index, onExpand, decorative = false }: { reel: Reel; i
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-black/5" />
       <div className="absolute inset-x-3 top-3 flex items-center justify-between text-white">
         <span className="rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[.14em] backdrop-blur-md">{reel.category}</span>
-        <span className="grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-black/25 text-[10px] font-semibold backdrop-blur-md">0{index + 1}</span>
+        <span className="grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-black/25 text-[10px] font-semibold backdrop-blur-md">{String(index + 1).padStart(2, "0")}</span>
       </div>
       {!decorative && <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-3 text-white">
         <div><p className="text-sm font-semibold">{reel.title}</p><p className="mt-1 text-[10px] text-white/65">Short-form edit</p></div>
@@ -65,6 +66,19 @@ export default function SocialReels() {
   const [modalPlaying, setModalPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [volume, setVolume] = useState(0.8);
+  const railRef = useRef<HTMLDivElement>(null);
+  const interactionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [interacting, setInteracting] = useState(false);
+
+  const handleRailWheel = (event: WheelEvent<HTMLDivElement>) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) event.preventDefault();
+    setInteracting(true);
+    rail.scrollLeft += Math.abs(event.deltaY) > Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+    if (interactionTimer.current) clearTimeout(interactionTimer.current);
+    interactionTimer.current = setTimeout(() => setInteracting(false), 1200);
+  };
 
   useEffect(() => {
     const video = modalVideoRef.current;
@@ -168,27 +182,27 @@ export default function SocialReels() {
   return (
     <section className="overflow-hidden bg-[#080b09] py-20 text-white sm:py-28" aria-labelledby="reels-heading">
       <div className="mx-auto mb-10 flex max-w-[1440px] flex-col gap-6 px-5 sm:px-8 lg:mb-14 lg:flex-row lg:items-end lg:justify-between lg:px-12">
-        <div><p className="mb-4 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.24em] text-[#09D35F]"><Clapperboard className="h-4 w-4" /> Social edits / short form</p><h2 id="reels-heading" className="text-4xl font-semibold tracking-[-.06em] sm:text-6xl">Small screens.<br className="sm:hidden" /> Big feeling.</h2></div>
-        <p className="max-w-md text-sm leading-relaxed text-white/55">A moving reel of ideas for feeds, launches and the moments people choose to watch. Open a frame to take a closer look.</p>
+        <div><p className="mb-4 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.24em] text-[#09D35F]"><Clapperboard className="h-4 w-4" /> Proof in motion / recent reels</p><h2 id="reels-heading" className="text-4xl font-semibold tracking-[-.06em] sm:text-6xl">Don&apos;t take my word for it.<br /> <span className="text-white/35">Watch.</span></h2></div>
+        <p className="max-w-md text-sm leading-relaxed text-white/55">Social edits, logo animations, product videos and event highlights made for brands like yours. Open any reel to see the brief behind it.</p>
       </div>
 
-      <div className={`reel-marquee ${selected ? "reel-marquee-paused" : ""}`}>
+      <div ref={railRef} onWheel={handleRailWheel} onTouchStart={() => { setInteracting(true); if (interactionTimer.current) clearTimeout(interactionTimer.current); }} onTouchEnd={() => { interactionTimer.current = setTimeout(() => setInteracting(false), 1200); }} className={`reel-marquee ${selected || interacting ? "reel-marquee-paused" : ""}`} aria-label="Scrollable video reels">
         <div className="reel-track">{[0, 1].map((group) => <div key={group} className="reel-group" aria-hidden={group === 1}>
           {reels.map((reel, index) => <ReelCard key={`${group}-${reel.id}`} reel={reel} index={index} decorative={group === 1} onExpand={() => openReel(index)} />)}
         </div>)}</div>
       </div>
-      <div className="mx-auto mt-8 flex max-w-[1440px] items-center gap-3 px-5 text-[10px] font-medium uppercase tracking-[.18em] text-white/35 sm:px-8 lg:px-12"><span className="h-px w-8 bg-[#09D35F]" /> Hover to pause the flow <ArrowUpRight className="h-3.5 w-3.5" /></div>
+      <div className="mx-auto mt-8 flex max-w-[1440px] items-center gap-3 px-5 text-[10px] font-medium uppercase tracking-[.18em] text-white/35 sm:px-8 lg:px-12"><span className="h-px w-8 bg-[#09D35F]" /> Scroll sideways to explore <ArrowUpRight className="h-3.5 w-3.5" /></div>
 
       {selected && <div className="fixed inset-0 z-[100] grid place-items-center p-4 sm:p-8" role="dialog" aria-modal="true" aria-label={`${selected.title} reel`} onClick={(event) => { if (event.target === event.currentTarget) closeReel(); }}>
         <div aria-hidden="true" className="absolute inset-0 bg-black/70 backdrop-blur-2xl" />
         <div className="relative grid max-h-[90svh] w-full max-w-4xl overflow-hidden rounded-[2rem] border border-white/15 bg-[#111512]/95 shadow-2xl shadow-black/50 sm:grid-cols-[.9fr_1.1fr]">
-          <div className="relative mx-auto aspect-[9/16] max-h-[70svh] w-full max-w-[330px] overflow-hidden bg-black sm:mx-0 sm:max-h-[90svh] sm:max-w-none">
+          <button type="button" onClick={closeReel} aria-label="Close reel" className="absolute right-4 top-4 z-20 grid h-11 w-11 place-items-center rounded-full border border-white/35 bg-black/55 text-white shadow-lg backdrop-blur-md transition hover:bg-white hover:text-black sm:right-5 sm:top-5"><X className="h-4 w-4" /></button>
+          <div className="relative mx-auto aspect-[9/16] max-h-[38svh] w-full max-w-[330px] overflow-hidden bg-black sm:mx-0 sm:max-h-[90svh] sm:max-w-none">
             <video ref={modalVideoRef} key={selected.id} src={selected.src} muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover" />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
           </div>
-          <div className="relative flex flex-col justify-between p-6 sm:p-9 lg:p-12">
-            <button type="button" onClick={closeReel} aria-label="Close reel" className="absolute right-4 top-4 grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white hover:text-black sm:right-6 sm:top-6"><X className="h-4 w-4" /></button>
-            <div className="pt-8 sm:pt-14"><p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#09D35F]">{selected.category} / 0{selectedIndex! + 1}</p><h3 className="mt-4 text-4xl font-semibold tracking-[-.06em] sm:text-5xl">{selected.title}</h3><p className="mt-5 max-w-sm text-sm leading-7 text-white/60">Creative direction / edit / motion</p></div>
+          <div className="relative flex max-h-[50svh] flex-col justify-between overflow-y-auto p-6 sm:max-h-[90svh] sm:p-9 lg:p-12">
+            <div className="pt-4 sm:pt-14"><p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#09D35F]">{selected.category} / {String(selectedIndex! + 1).padStart(2, "0")}</p><h3 className="mt-4 text-4xl font-semibold tracking-[-.06em] sm:text-5xl">{selected.title}</h3><div className="mt-5 border-l border-[#09D35F]/60 pl-4"><p className="text-[9px] font-bold uppercase tracking-[.16em] text-white/35">Creative brief</p><p className="mt-2 max-w-sm text-sm leading-6 text-white/70">{selected.brief}</p></div><div className="mt-6 grid gap-4 border-t border-white/10 pt-5"><div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-white/35">Visual direction</p><p className="mt-2 text-xs leading-6 text-white/60">{selected.direction}</p></div><div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-white/35">Audience</p><p className="mt-2 text-xs leading-6 text-white/60">{selected.audience}</p></div><div><p className="text-[9px] font-bold uppercase tracking-[.16em] text-white/35">Sample measurement</p><p className="mt-2 text-xs leading-6 text-white/60">{selected.sampleMetric}</p></div></div></div>
             <div className="mt-10 flex items-center gap-3 border-t border-white/10 pt-5">
               <button type="button" onClick={toggleModalPlayback} aria-label={modalPlaying ? "Pause reel" : "Play reel"} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white hover:text-black">{modalPlaying ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}</button>
               <button type="button" onClick={toggleMute} aria-label={muted ? "Unmute reel" : "Mute reel"} aria-pressed={!muted} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white hover:text-black">{muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}</button>

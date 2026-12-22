@@ -46,12 +46,12 @@ export default function AboutPage() {
     <main className="min-h-screen overflow-x-hidden bg-black text-white">
       <Navbar />
 
-      <section className="relative isolate flex min-h-[84svh] items-end overflow-hidden bg-[#050806] px-5 pb-20 pt-36 sm:px-8 sm:pb-28 lg:px-12">
+      <section className="relative isolate flex min-h-[84svh] items-center justify-center overflow-hidden bg-[#050806] px-5 pb-20 pt-36 text-center sm:px-8 sm:pb-28 lg:px-12">
         <HeroVideoBackground video={4} />
         <div className="pointer-events-none absolute inset-0 opacity-25 [background-image:linear-gradient(rgba(255,255,255,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.07)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
         <div className="pointer-events-none absolute right-[8%] top-[24%] h-3 w-3 animate-pulse rounded-full bg-[#09D35F] shadow-[0_0_30px_8px_rgba(51,84,255,.35)]" />
-        <div className="relative mx-auto w-full max-w-[1440px]">
-          <p className="mb-8 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-white/50"><span className="h-px w-10 bg-[#09D35F]" />Independent creative studio</p>
+        <div className="relative mx-auto flex w-full max-w-[1200px] flex-col items-center">
+          <p className="mb-8 flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-white/50"><span className="h-px w-10 bg-[#09D35F]" />Independent creative studio</p>
           <h1 className="text-[clamp(4.6rem,14vw,13rem)] font-black uppercase leading-[.76] tracking-[-0.08em]">About<span className="block text-white/25">Pule Visuals</span></h1>
           <div className="mt-12 grid gap-6 border-t border-white/15 pt-7 md:grid-cols-2"><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#09D35F]">Malawi — Working globally.</p><p className="max-w-2xl text-xl leading-relaxed text-white/65 sm:text-2xl">We create brands, digital experiences and visuals that people remember.</p></div>
         </div>

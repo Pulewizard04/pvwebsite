@@ -4,19 +4,22 @@ import FeaturedProjects from "@/components/home/FeaturedProjects";
 import Hero from "@/components/home/Hero";
 import SocialReels from "@/components/home/SocialReels";
 import Brands from "@/components/home/Brands";
-import Services from "@/components/home/Services";
+import ServicesDive from "@/components/home/ServicesDive";
+import SocialProof from "@/components/home/SocialProof";
 import Testimonials from "@/components/home/Testimonials";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-black">
+    // overflow-x-clip (not hidden) keeps the sticky service chapters working.
+    <main className="min-h-screen overflow-x-clip bg-black">
       <Navbar />
       <Hero />
+      <ServicesDive />
       <SocialReels />
       <Brands />
-      <Services />
+      <SocialProof />
       <FeaturedProjects />
       <section className="project-scroll-exit bg-white px-5 py-16 text-black sm:px-8 lg:px-12">
         <div className="mx-auto grid max-w-[1440px] gap-4 border-t border-black/15 pt-6 sm:grid-cols-[.5fr_1.5fr]">

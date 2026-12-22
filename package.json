@@ -4,9 +4,7 @@
   "private": true,
   "packageManager": "pnpm@10.12.1",
   "scripts": {
-    "predev": "node scripts/sync-portfolio-assets.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/sync-portfolio-assets.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"

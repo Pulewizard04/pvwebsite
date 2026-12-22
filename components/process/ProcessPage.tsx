@@ -42,14 +42,14 @@ export default function ProcessPage() {
     <div aria-hidden className="pointer-events-none fixed inset-0 opacity-25 [background-image:linear-gradient(rgba(255,255,255,.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.025)_1px,transparent_1px)] [background-size:72px_72px]" />
     <motion.div aria-hidden animate={reduced ? undefined : { x: [0, 2, -2, 0], y: [0, -2, 2, 0] }} transition={{ duration: .3, repeat: Infinity }} className="pointer-events-none fixed inset-0 z-40 opacity-[.025] [background-image:url('data:image/svg+xml,%3Csvg_viewBox=%220_0_180_180%22_xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter_id=%22n%22%3E%3CfeTurbulence_type=%22fractalNoise%22_baseFrequency=%22.9%22_numOctaves=%224%22/%3E%3C/filter%3E%3Crect_width=%22100%25%22_height=%22100%25%22_filter=%22url(%23n)%22/%3E%3C/svg%3E')]" />
 
-    <header className="relative isolate flex min-h-[84svh] items-center overflow-hidden px-5 pb-16 pt-32 sm:px-8 sm:pb-20 sm:pt-36 lg:px-12">
+    <header className="relative isolate flex min-h-[84svh] items-center justify-center overflow-hidden px-5 pb-16 pt-32 text-center sm:px-8 sm:pb-20 sm:pt-36 lg:px-12">
       <HeroVideoBackground video={4} />
-      <div className="relative mx-auto w-full max-w-[1440px]">
-        <p className="mb-8 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-[#09D35F] sm:mb-10"><span className="h-px w-8 bg-[#09D35F]" />Clarity at every step</p>
-        <h1 className="max-w-4xl text-[clamp(3.25rem,7.5vw,7.25rem)] font-semibold leading-[.92] tracking-[-.065em]">From idea to impact<span className="text-[#09D35F]">.</span></h1>
-        <div className="mt-8 flex max-w-4xl flex-col gap-6 border-t border-white/20 pt-6 sm:mt-10 sm:flex-row sm:items-end sm:justify-between">
+      <div className="relative mx-auto flex w-full max-w-[1200px] flex-col items-center">
+        <p className="mb-8 flex items-center justify-center gap-3 text-[10px] font-bold uppercase tracking-[.24em] text-[#09D35F] sm:mb-10"><span className="h-px w-8 bg-[#09D35F]" />Clarity at every step</p>
+        <h1 className="max-w-6xl text-[clamp(3.25rem,7.5vw,7.25rem)] font-semibold leading-[.92] tracking-[-.065em]">From idea to impact<span className="text-[#09D35F]">.</span></h1>
+        <div className="mt-8 flex w-full max-w-3xl flex-col items-center gap-6 border-t border-white/20 pt-6 sm:mt-10">
           <p className="max-w-2xl text-sm leading-7 text-white/65 sm:text-base">Exceptional work does not happen by chance. Every project is guided by a thoughtful process combining research, strategy, design, development, testing and honest collaboration.</p>
-          <div className="flex flex-wrap gap-3"><Link href="/contact#project-form" className="rounded-full bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-[.14em] text-black transition hover:bg-[#09D35F]">Start your project <ArrowUpRight className="ml-3 inline h-4 w-4" /></Link><Link href="/portfolio" className="rounded-full border border-white/30 px-6 py-3.5 text-xs font-bold uppercase tracking-[.14em] text-white transition hover:bg-white/10">View portfolio</Link></div>
+          <div className="flex flex-wrap justify-center gap-3"><Link href="/contact#project-form" className="rounded-full bg-white px-6 py-3.5 text-xs font-bold uppercase tracking-[.14em] text-black transition hover:bg-[#09D35F]">Start your project <ArrowUpRight className="ml-3 inline h-4 w-4" /></Link><Link href="/portfolio" className="rounded-full border border-white/30 px-6 py-3.5 text-xs font-bold uppercase tracking-[.14em] text-white transition hover:bg-white/10">View portfolio</Link></div>
         </div>
       </div>
     </header>
